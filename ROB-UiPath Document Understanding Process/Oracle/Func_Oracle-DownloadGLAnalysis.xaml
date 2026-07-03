@@ -1,0 +1,228 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Func_Oracle_DownloadVATRevenueReport" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:ss="clr-namespace:System.Security;assembly=mscorlib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_OracleUserID" Type="InArgument(x:String)" />
+    <x:Property Name="in_OraclePassword" Type="InArgument(ss:SecureString)" />
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="in_BUWorkingFolder" Type="InArgument(x:String)" />
+    <x:Property Name="in_BUCode" Type="InArgument(x:String)" />
+    <x:Property Name="in_StartD>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Throw exception BU not found" sap:VirtualizedContainerService.HintSize="761.6,269.6" sap2010:WorkflowViewState.IdRef="Sequence_6">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="699.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Error" Message="[&quot;Oracle-DownloadGLAnalysisReport: BU code (&quot;+in_BUCode+&quot;) is not found in company settings file&quot;]" />
+          <Throw DisplayName="Throw Business Exception BU not found" Exception="[New BusinessRuleException(&quot;BU code (&quot;+in_BUCode+&quot;) is not found in company settings file. BU must be rerun after updating company settings file.&quot;)]" sap:VirtualizedContainerService.HintSize="622.4,24.8" sap2010:WorkflowViewState.IdRef="Throw_2" />
+        </Sequence>
+      </If.Else>
+    </If>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1413.6,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_7" Level="Info" Message="[&quot;Func_Oracle_DownloadGLAnalysisReport: Going to Oracle Login&quot;]" />
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Oracle Login" sap:VirtualizedContainerService.HintSize="1413.6,113.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_33" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Oracle\Func_Oracle-Login.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_OracleUserID">[in_OracleUserID]</InArgument>
+        <InArgument x:TypeArguments="ss:SecureString" x:Key="in_OraclePassword">[in_OraclePassword]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_OracleURL">[in_Config("OracleFusionURL").ToString.Trim]</InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="in_DelayWaiting">[Convert.ToInt32(in_Config("General_DelayWaiting").ToString)]</InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="in_Retry">[Convert.ToInt32(in_Config("Application_MaxRetry").ToString)]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1413.6,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[&quot;Func_Oracle_DownloadGLAnalysisReport: Going to Open Scheduled Processes&quot;]" />
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="From home screen, navigate to Tools &gt; Scheduled Processes menu" DisplayName="Invoke Open Scheduled Processes" sap:VirtualizedContainerService.HintSize="1413.6,157.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_21" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Oracle\Func_Oracle-OpenScheduledProcesses.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <scg:Dictionary x:TypeArguments="x:String, Argument" />
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1567.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Info" Message="[&quot;Func_Oracle_DownloadGLAnalysisReport: For Each Row in io_dt_GLReportRef&quot;]" />
+    <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[io_dt_GLReportRef]" DisplayName="For Each Row in io_dt_GLReportRef" sap:VirtualizedContainerService.HintSize="1567.2,3599.2" sap2010:WorkflowViewState.IdRef="ForEachRow_2">
+      <ui:ForEachRow.Body>
+        <ActivityAction x:TypeArguments="sd:DataRow">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Go through every group name" sap:VirtualizedContainerService.HintSize="1168.8,3477.6" sap2010:WorkflowViewState.IdRef="Sequence_14">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:FilterDataTable DataTable="[in_dt_BUGL]" DisplayName="Filter in_dt_BUGL by Group Name" FilterRowsMode="Keep" sap:VirtualizedContainerService.HintSize="1106.4,162.4" sap2010:WorkflowViewState.IdRef="FilterDataTable_4" OutputDataTable="[dt_CheckGroup]" SelectColumnsMode="Keep">
+              <ui:FilterDataTable.Filters>
+                <scg:List x:TypeArguments="ui:FilterOperationArgument" Capacity="4">
+                  <ui:FilterOperationArgument BooleanOperator="And" Operator="EQ">
+                    <ui:FilterOperationArgument.Column>
+                      <InArgument x:TypeArguments="x:String">["Group Name"]</InArgument>
+                    </ui:FilterOperationArgument.Column>
+                    <ui:FilterOperationArgument.Operand>
+                      <InArgument x:TypeArguments="x:String">[CurrentRow("Group Name").ToString.Trim]</InArgument>
+                    </ui:FilterOperationArgument.Operand>
+                  </ui:FilterOperationArgument>
+                </scg:List>
+              </ui:FilterDataTable.Filters>
+              <ui:FilterDataTable.SelectColumns>
+                <scg:List x:TypeArguments="InArgument" Capacity="4">
+                  <x:Null />
+                </scg:List>
+              </ui:FilterDataTable.SelectColumns>
+            </ui:FilterDataTable>
+            <Assign DisplayName="Set index value" sap:VirtualizedContainerService.HintSize="1106.4,81.6" sap2010:WorkflowViewState.IdRef="Assign_6">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:Int32">[int_Index]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:Int32">[io_dt_GLReportRef.Rows.IndexOf(CurrentRow)]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1106.4,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_10" Level="Info" Message="[&quot;Func_Oracle_DownloadGLAnalysisReport: Going to Check if Group Name is found&quot;]" />
+            <If Condition="[dt_CheckGroup.Rows.Count &gt; 0]" DisplayName="Check if Group Name is found" sap:VirtualizedContainerService.HintSize="1106.4,2908.8" sap2010:WorkflowViewState.IdRef="If_6">
+              <If.Then>
+                <If Condition="[io_dt_GLReportRef.Rows(int_Index).Item(in_BUCode.Trim).ToString.Trim = &quot;N&quot;]" DisplayName="If value in io_dt_GLReportRef is N" sap:VirtualizedContainerService.HintSize="628.8,2748.8" sap2010:WorkflowViewState.IdRef="If_9">
+                  <If.Then>
+                    <Sequence DisplayName="Proceed to download report" sap:VirtualizedContainerService.HintSize="593.6,2559.2" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="531.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_11" Level="Info" Message="[&quot;Func_Oracle_DownloadGLAnalysisReport: Going to Open Scheduled Processes Report General Ledger and Subledger Account Analysis Report&quot;]" />
+                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Open scheduled processes report for general ledger and subledger account analysis report" DisplayName="Invoke Open Scheduled Processes Report General Ledger and Subledger Account Analysis Report" sap:VirtualizedContainerService.HintSize="531.2,157.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_35" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Oracle\Func_Oracle-OpenScheduledProcessesReport_(GL).xaml">
+                        <ui:InvokeWorkflowFile.Arguments>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_ReportName">[in_Config("GLReport_Name").ToString.Trim]</InArgument>
+                          <InArgument x:TypeArguments="x:Int32" x:Key="in_PressDownTotal">0</InArgument>
+                          <InArgument x:TypeArguments="x:Int32" x:Key="in_DelayWaiting">[Convert.ToInt32(in_Config("ScheduledProcess_DelayWaiting").ToString)]</InArgument>
+                        </ui:InvokeWorkflowFile.Arguments>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </ui:InvokeWorkflowFile>
+                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="531.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_12" Level="Info" Message="[&quot;Func_Oracle_DownloadGLAnalysisReport: Going to Input Parameters GL Analysis Report&quot;]" />
+                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Input report parameters for general ledger and subledger account analysis report&#xA;&#xA;Added new input argument for Division from company settings" DisplayName="Invoke Input Parameters GL Analysis Report" sap:VirtualizedContainerService.HintSize="531.2,189.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_28" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Oracle\Func_Oracle-InputParametersGLAnalysisReport.xaml">
+                        <ui:InvokeWorkflowFile.Arguments>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_Ledger">[dt_BUDetails.Rows(0).Item("GL Report Ledger").ToString.Trim]</InArgument>
+                          <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_Account">[dt_CheckGroup]</InArgument>
+                          <OutArgument x:TypeArguments="x:String" x:Key="out_ProcessNo">[str_ProcessNo]</OutArgument>
+                          <InArgument x:TypeArguments="x:Int32" x:Key="in_DelayWaiting">[Convert.ToInt32(in_Config("ScheduledProcess_DelayStep").ToString)]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_Division">[dt_BUDetails.Rows(0).Item("Division").ToString.Trim]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_AccStartPeriod">[in_StartDate.ToString("MMM-yyyy")]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_AccEndPeriod">[in_EndDate.ToString("MMM-yyyy")]</InArgument>
+                        </ui:InvokeWorkflowFile.Arguments>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </ui:InvokeWorkflowFile>
+                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="531.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_13" Level="Info" Message="[&quot;Func_Oracle_DownloadGLAnalysisReport: Going to Invoke Check Scheduled Report Status GL analysis report&quot;]" />
+                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Check report generation status" DisplayName="Invoke Check Scheduled Report Status GL analysis report" sap:VirtualizedContainerService.HintSize="531.2,144.8" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_29" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Oracle\Func_Oracle-CheckScheduledReportStatus.xaml">
+                        <ui:InvokeWorkflowFile.Arguments>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_ProcessID">[str_ProcessNo.Trim]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_ReportName">[in_Config("GLReport_Name").ToString.Trim]</InArgument>
+                          <InArgument x:TypeArguments="x:Int32" x:Key="in_WaitingInterval">[Convert.ToInt32(in_Config("General_DelayWaiting").ToString)]</InArgument>
+                          <InArgument x:TypeArguments="x:Int32" x:Key="in_MaxWaitTime">[Convert.ToInt32(in_Config("ScheduledProcess_CheckWaiting").ToString)]</InArgument>
+                        </ui:InvokeWorkflowFile.Arguments>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </ui:InvokeWorkflowFile>
+                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="531.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_14" Level="Info" Message="[&quot;Func_Oracle_DownloadGLAnalysisReport: Going to Republish Scheduled Process Report GL analyis report&quot;]" />
+                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Republish report after generation is completed" DisplayName="Invoke Republish Scheduled Process Report GL analyis report" sap:VirtualizedContainerService.HintSize="531.2,144.8" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_30" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Oracle\Func_Oracle-RepublishScheduledProcessReport.xaml">
+                        <ui:InvokeWorkflowFile.Arguments>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_ProcessID">[str_ProcessNo]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_ReportName">[in_Config("GLReport_Name").ToString.Trim]</InArgument>
+                        </ui:InvokeWorkflowFile.Arguments>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </ui:InvokeWorkflowFile>
+                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="531.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_15" Level="Info" Message="[&quot;Func_Oracle_DownloadGLAnalysisReport: Going to Export GL analysis report&quot;]" />
+                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Invoke Export GL analysis report" sap:VirtualizedContainerService.HintSize="531.2,113.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_31" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Oracle\Func_Oracle-ExportGLAnalysisReport.xaml">
+                        <ui:InvokeWorkflowFile.Arguments>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_BUFolder">[in_BUWorkingFolder]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_Filename">[CurrentRow("Group Name").ToString.Trim+"_"+in_RunNumber.ToString]</InArgument>
+                          <InArgument x:TypeArguments="x:Int32" x:Key="in_ExportTimeout">[Convert.ToInt32(in_Config("FileDownload_MaxWaiting").ToString)]</InArgument>
+                          <OutArgument x:TypeArguments="x:Int32" x:Key="out_ExportTimeout">[io_ExportTimeout]</OutArgument>
+                          <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                        </ui:InvokeWorkflowFile.Arguments>
+                      </ui:InvokeWorkflowFile>
+                      <Delay Duration="[TimeSpan.FromSeconds(Convert.ToInt32(in_Config(&quot;General_DelayWaiting&quot;).ToString))]" sap:VirtualizedContainerService.HintSize="531.2,24.8" sap2010:WorkflowViewState.IdRef="Delay_4" />
+                      <Assign DisplayName="Reset isFileExist" sap:VirtualizedContainerService.HintSize="531.2,81.6" sap2010:WorkflowViewState.IdRef="Assign_10">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="x:Boolean">[bool_isFileExist]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+                        </Assign.Value>
+                      </Assign>
+                      <ui:PathExists DisplayName="GL report exists check" Exists="[bool_isFileExist]" sap:VirtualizedContainerService.HintSize="531.2,90.4" sap2010:WorkflowViewState.IdRef="PathExists_3" Path="[Path.Combine(in_BUWorkingFolder, _&#xA;CurrentRow(&quot;Group Name&quot;).ToString.Trim+&quot;_&quot;+in_RunNumber.ToString+&quot;.xlsx&quot;)]" PathType="File" />
+                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="531.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_16" Level="Info" Message="[&quot;Func_Oracle_DownloadGLAnalysisReport: Going to Update Tracker based on checking GL report&quot;]" />
+                      <If Condition="[bool_isFileExist]" DisplayName="Update Tracker based on checking GL report" sap:VirtualizedContainerService.HintSize="531.2,383.2" sap2010:WorkflowViewState.IdRef="If_8">
+                        <If.Then>
+                          <Sequence DisplayName="File exist" sap:VirtualizedContainerService.HintSize="496,193.6" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <Assign DisplayName="Update report tracker - exist" sap:VirtualizedContainerService.HintSize="433.6,81.6" sap2010:WorkflowViewState.IdRef="Assign_11">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:Object">[io_dt_GLReportRef.Rows(int_Index).Item(in_BUCode.Trim)]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:Object">["Y"]</InArgument>
+                              </Assign.Value>
+                            </Assign>
+                          </Sequence>
+                        </If.Then>
+                      </If>
+                    </Sequence>
+                  </If.Then>
+                </If>
+              </If.Then>
+              <If.Else>
+                <Assign DisplayName="Assign X for the report" sap:VirtualizedContainerService.HintSize="433.6,81.6" sap2010:WorkflowViewState.IdRef="Assign_9">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Object">[io_dt_GLReportRef.Rows(int_Index).Item(in_BUCode.Trim)]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Object">["X"]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </If.Else>
+            </If>
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEachRow.Body>
+    </ui:ForEachRow>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1202.4,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_17" Level="Info" Message="[&quot;Func_Oracle_DownloadGLAnalysisReport: Going to Oracle Logout&quot;]" />
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Logout and close application" DisplayName="Invoke Oracle Logout" sap:VirtualizedContainerService.HintSize="1202.4,144.8" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_34" LogEntry="No" LogExit="No" UnSafe="False" WorkflowFileName="Oracle Fusion\Func_OracleFusion-SignOut.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_OracleFusionURL">[in_Config("OracleFusionURL").ToString.Trim]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1202.4,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;--- Ending Workflow: Oracle-DownloadGLAnalysisReport ---&quot;]" />
+  </Sequence>
+</Activity>

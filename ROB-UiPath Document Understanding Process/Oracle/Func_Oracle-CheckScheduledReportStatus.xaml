@@ -1,0 +1,261 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Func_Oracle_CheckScheduledReportStatus" this:Func_Oracle_CheckScheduledReportStatus.in_ReportName="Trial Balance Report" this:Func_Oracle_CheckScheduledReportStatus.in_WaitingInterval="3" this:Func_Oracle_CheckScheduledReportStatus.in_MaxWaitTime="120" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities" xmlns:s="clr-namespace:System;assembly=mscorlib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.mities.DynamicUpdate</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.ExtractData</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>Microsoft.VisualBasic.CompilerServices</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.Mail</AssemblyReference>
+      <AssemblyReference>System.Runtime.WindowsRuntime</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Func_Oracle_CheckScheduledReportStatus" sap:VirtualizedContainerService.HintSize="1110.4,4347.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="str_Status" />
+      <Variable x:TypeArguments="x:String" Name="str_InnerText" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_ProcessID" />
+      <Variable x:TypeArguments="x:Int32" Default="1" Name="int_Iter" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1048,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;--- Starting Workflow: Oracle-CheckScheduledReportStatus ---&quot;]" />
+    <uix:NApplicationCard AttachMode="SingleWindow" CloseMode="Never" DisplayName="Use Browser Chrome: Monitor Processes - Scheduled Processes - Oracle Applications" sap:VirtualizedContainerService.HintSize="1048,3969.6" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="Simulate" OpenMode="Never" Version="V1">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="1014.4,3752.8" sap2010:WorkflowViewState.IdRef="Sequence_4">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="952,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_13" Level="Info" Message="[&quot;Func_Oracle_CheckScheduledReportStatus: Going to Check Schedule New Process button appears&quot;]" />
+            <uix:NCheckState Exists="{x:Null}" DisplayName="Check Schedule New Process button appears" sap:VirtualizedContainerService.HintSize="952,368" sap2010:WorkflowViewState.IdRef="NCheckState_1">
+              <uix:NCheckState.IfExists>
+                <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="449.6,106.4" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Sequence>
+              </uix:NCheckState.IfExists>
+              <uix:NCheckState.IfNotExists>
+                <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="449.6,140" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <Throw DisplayName="Throw Exception: Monitor Processes screen is not detected" Exception="[New Exception(&quot;Oracle-OpenTrialBalanceReport: Monitor Processes screen not detected&quot;)]" sap:VirtualizedContainerService.HintSize="387.2,24.8" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                </Sequence>
+              </uix:NCheckState.IfNotExists>
+              <uix:NCheckState.Target>
+                <uix:TargetAnchorable BrowserURL="https://ehpc-test.fa.em2.oraclecloud.com/fscmUI/faces/FuseWelcome?_adf.ctrl-state=46dzn4yvn_5#" DesignTimeRectangle="157, 460, 146, 24" ElementType="Text" FriendlyName="'Schedule New Process'" FullSelectorArgument="&lt;webctrl aaname='Schedule New Process' aria-role='button' tag='A' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Schedule New Process' aria-role='button' tag='A' type='' check:text='Schedule New Process' /&gt;" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAJYAAAAcCAYAAACDKkZcAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAARDSURBVHhe7ZvLThsxFIbzdmTyQF2QDE9QdQlkQFXVZTdVBYSkUlesW3FJAlWlSkiFhhAIl0XblWuPj+1zbM9kwgi1ixPpEzM+9rn8/sMuDcEf/jzDxxrr4MtYvHzzQbx49ZZhlkZ5R3nIfHJjqYXX7z+J88up+PX7D8MsjfKO8tDBZ22u3FjKbd/OL8TdwyPDPBnlIeUlayz1r2x+/8gwtVFe8oz1wDC1CYx1e3fPMLUJjHUzv2eY2gTGms3vGKY2obFuZYBhahIY6/pmXo3Bmmg0GpbOILLHB85U2lvCcKsl87RENo7HHWcia8n+WttiGI0XMN4WiZoLn4O1ZOss3F8XU8+jrk7/ksBYU7m4mI+iIwdXIk/l5XXV5TXWRC+6F4GMFY1XxBirK40VizugNzBIfE8EdNG2V2SsYH9dgtxLaPqfEhjrana7mNG2aCrhk21xUhYH2n1Y72tjtVP3366ZnbpzENdIUc26pJea9ZY8r421OZIxqGXzmBp5zVOxmcgzqM+TTJ2FXJX6hz78OrOBaNs9BfV8nYIcQGwdz+Hrlg7yPU4TVMM7rwGt8lisbw3RplB/SZFuiNBY1zeLGW4h4VPRI3HdeDMb5++9Dtqzn+ozHSmMH4Oc+twYLmhLnKBzJKbEGvrn3N72vnwuyKNjIDD0QjA5Ey10nrukP30huh/8bOcl80MsVs/MYPdCryYP6pVo588C+UINivumPXj5cC+xXiMExprIxSocE3frQnkMieef0TG3V+fQe/Gzi6ViTz7vgYjq2T83QYPiGkqECRLyOJInf4dYftZgcw70eXUG1/FrwnteEz1jjdT74nqQz/RteiUzKdzFmxyhlm5OS4W+8f1YoD7toZzAWD+ns+oMM9tMo5GIjeFMHHUT+xzs7+kGV3v6He/dzS/dB8dSsQt5SA3oodkdRWqMxEZurEwcmWeSX+HyWnBOM2OSuDWo4aN76ItV9d7JdD342+xmsN6ntVA9mg9p6OkWzCwJtYzMVdp3eAcuf6id7aWAesYC9FBQzBcB48WwGMQs3jk9sIs9zVglgvt4ObHg+VrkYjH5fjCi6gOfj+qyIF+oqTGvM2klLRfVMVgDhjl0bhUr1/FJxjLJYwbxhyaxEmPRoakhzDkSK6hnLlHXiOfRsfByLP4FwHvQA+Sl80v8i7HvBZextLH8L4k3i5fP7S3p26uB89P5PE0LCIx1KRersIO+haYhG5eDrcRiqHn1fggNr8uGcVyTih2Tz+5V64lY7dBzLiZzd3CNkVgHEQ6DPHSdAP2vyIsxa+acW4PLBMj8JmbyGz2WqEfwdDOQO5CmwjGqJdK4pG+ijRej943zxQmNdXXNMLVhYzHPAhuLeRYCY13IRYapCxuLeRZCY02mDFObwFg/5CLD1IUYS/1k5+jr9+hGhqmK8hD5+Zf6wermuz6bi3kyyjtd6SH9g1Uh/gLWaKwP+3pgrQAAAABJRU5ErkJggg==" InformativeScreenshot="cc8788d9cab81868ad30bdfdfea41487.png" ScopeSelectorArgument="&lt;html app='chrome.exe' htmlwindowname='wh1p4kgp8' title='Monitor Processes - Scheduled Processes - Oracle Applications' /&gt;" SearchSteps="Selector, FuzzySelector" />
+              </uix:NCheckState.Target>
+            </uix:NCheckState>
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="952,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_14" Level="Info" Message="[&quot;Func_Oracle_CheckScheduledReportStatus: Going to Assign Initialization&quot;]" />
+            <ui:MultipleAssign DisplayName="Multiple Assign Initialization" sap:VirtualizedContainerService.HintSize="952,130.4" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+              <ui:MultipleAssign.AssignOperations>
+                <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+                  <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
+                    <ui:AssignOperation.To>
+                      <OutArgument x:TypeArguments="x:String">[str_Status]</OutArgument>
+                    </ui:AssignOperation.To>
+                    <ui:AssignOperation.Value>
+                      <InArgument x:TypeArguments="x:String">
+                        <Literal x:TypeArguments="x:String" Value="" />
+                      </InArgument>
+                    </ui:AssignOperation.Value>
+                  </ui:AssignOperation>
+                  <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_2">
+                    <ui:AssignOperation.To>
+                      <OutArgument x:TypeArguments="x:Int32">[int_Iter]</OutArgument>
+                    </ui:AssignOperation.To>
+                    <ui:AssignOperation.Value>
+                      <InArgument x:TypeArguments="x:Int32">0</InArgument>
+                    </ui:AssignOperation.Value>
+                  </ui:AssignOperation>
+                </scg:List>
+              </ui:MultipleAssign.AssignOperations>
+            </ui:MultipleAssign>
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="952,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_15" Level="Info" Message="[&quot;Func_Oracle_CheckScheduledReportStatus: Going to Loop to check report generation status&quot;]" />
+            <ui:InterruptibleDoWhile Condition="[UCase(str_Status.Trim) &lt;&gt; &quot;SUCCEEDED&quot; And (int_Iter * in_WaitingInterval) &lt;= in_MaxWaitTime]" DisplayName="Loop to check report generation status" sap:VirtualizedContainerService.HintSize="952,1880.8" sap2010:WorkflowViewState.IdRef="InterruptibleDoWhile_1">
+              <ui:InterruptibleDoWhile.Body>
+                <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="593.6,1713.6" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <uix:NClick ClickType="Single" DisplayName="Click Refresh icon" sap:VirtualizedContainerService.HintSize="531.2,167.2" sap2010:WorkflowViewState.IdRef="NClick_1" KeyModifiers="None" MouseButton="Left">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="https://ehpc-test.fa.em2.oraclecloud.com/fscmUI/faces/FuseWelcome?_adf.ctrl-state=1c5hhc8hwt_1&amp;_adf.no-new-window-redirect=true&amp;_afrLoop=8793413362606164&amp;_afrWindowMode=2&amp;_afrWindowId=11y8pqptp&amp;_afrFS=16&amp;_afrMT=screen&amp;_afrMFW=1920&amp;_afrMFH=912&amp;_afrMFDW=1920&amp;_afrMFDH=1080&amp;_afrMFC=8&amp;_afrMFCI=0&amp;_afrMFM=0&amp;_afrMFR=96&amp;_afrMFG=0&amp;_afrMFS=0&amp;_afrMFO=0" DesignTimeRectangle="779, 460, 26, 26" ElementType="Icon" FriendlyName="'IMG'" FullSelectorArgument="&lt;webctrl aaname='Refresh' tag='IMG' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Refresh' tag='IMG' type='' /&gt;" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAB4AAAAeCAYAAAA7MK6iAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFTSURBVEhL7ZTbTsJAEED9ezWCoUgNoj4ZgylBBGmqjUjEAtW/kJtPdssrvYzusGBptrQma3npSSZNZjZzsruz3YMdkYlTIxOnRib+M9c3NSidXUCzrcFkOmPZeBKLFwsHuj0Dv0Guqgrs5wrr0Dtd8H2fVaNJJHYcF6pKHRsr9TtwXZdVlliEgDEw4ahQWsvjiBVTSe22ubGrRkvl7ooedU5ayuOOfauYNqeSoHQVbe2RrdrEGL5hvaU+sAyfrWJ6ZGFhMJ5fXtnKX4g9x5pcuWQZPomH6yAvYcPwcIXxPA/X5SWZZfgkFhdPK9jwy7JYho89F7zj1V33+kOW4dM3BdxxkI/RGBvSqY2a2OnsU8xUh9H0J2xK3yt9t4TYeKd0oAbm+49UxrqQdxyESjS9g82jQuifK8xoPIHGvQon5XM4PC7+779aNJk4NTJxauxIDPAN9xKdiez7X3oAAAAASUVORK5CYII=" InformativeScreenshot="112c3be47c6a585bc186ce46aaed6068.png" ScopeSelectorArgument="&lt;html app='chrome.exe' htmlwindowname='kc81r0q7q' title='Monitor Processes - Scheduled Processes - Oracle Applications' /&gt;" SearchSteps="Selector, FuzzySelector, Image">
+                        <uix:TargetAnchorable.Anchors>
+                          <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                            <uix:Target DesignTimeRectangle="704, 459, 69, 28" ElementType="Button" FriendlyName="'View Log'" FullSelectorArgument="&lt;webctrl aaname='View Log' tag='BUTTON' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='View Log' tag='BUTTON' type='' check:text='View Log' /&gt;" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAEkAAAAgCAYAAABeiFVOAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAH6SURBVGhD7ZnBboMwDIb3/g/BuZzhAdq+QsV9Utdq01Zp0qrt0IMXkzjYJkBE200VjvQLOQ6O88WBQ57A2mQzSBktQrpcLvDydoLn4/vitX/9aHlQi5DQcfr8gvP3z+KFHLBgqEVISDD1wlKFPKgZpAEZpAwZpAwZpAwZpAwZpAzNhHSEdVlAUdSwE/0NVIXrL7ewb2rnL6BquP822m9KF7uE9SHtv7VmV5JPVEEIYFaboxh7az0MpPNhCyusmrqJfSJ5XUnB9qIKDJVHMWiMsnU1TkKi3IL4+7S5bX+djq81H1LvyAUbjxrafIEhaV9hctyu7mLEBQSft/WRnoAk5lJj1cb6ue8KqVtUH4SzGSS9KLH4dpz3UdLeDjBZpZLGIPV9XbWKfNE3UKlaV0HiYHrJsQS6xXOFsTHGtl0MPSv3FNCZxiDxyvR9GlI6Rx5D6zpI8ejUUPGjhhqppHSM0kHBMcHGhQ28Mxav7/vvSnKiiVFi13kC4ijKb5KMkf42xZhBfRBM6tiLscHnj3C3GXeHFCfWSetdCjaH0YtB3x8aS7YS3xiuOFfMCSXz4u/+wd/tATVWZXos07IgOemfSOrHoLU4SHNkkDJkkDJkkDJkkDJkkDKUhISXcXY56YUc8LKWWoSE17roQIJLFxZM8prb2nAzSJMN4BfjB6L3RIED2wAAAABJRU5ErkJggg==" SearchSteps="Selector, FuzzySelector, Image" />
+                          </scg:List>
+                        </uix:TargetAnchorable.Anchors>
+                      </uix:TargetAnchorable>
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                  <Delay Duration="[TimeSpan.FromSeconds(in_WaitingInterval)]" sap:VirtualizedContainerService.HintSize="531.2,24.8" sap2010:WorkflowViewState.IdRef="Delay_1" />
+                  <Assign DisplayName="Setup Innertext" sap:VirtualizedContainerService.HintSize="531.2,81.6" sap2010:WorkflowViewState.IdRef="Assign_3">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[str_InnerText]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">[in_ReportName+in_ProcessID.Trim+"*"]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="531.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_16" Level="Info" Message="[&quot;Func_Oracle_CheckScheduledReportStatus: Going to Extract Generated Report Table&quot;]" />
+                  <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="531.2,398.4" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+                    <TryCatch.Try>
+                      <uix:NExtractData AppendResults="False" ContinueOnError="True" DataTable="[dt_ProcessID]" DisplayName="Extract Generated Report Table" ExtractDataSettings="&lt;Table xmlns:xsi='http://www.w3.org/2001/XMLSchema-instance' xmlns:xsd='http://www.w3.org/2001/XMLSchema' Type='Table'&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-0' ReferenceIdx='0' Name='ReportName'&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-1' ReferenceIdx='1' Name='ProcessID'&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-2' ReferenceIdx='2' Name='Status'&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-3' ReferenceIdx='3' Name='ScheduledTime'&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&#x9;&lt;Column xsi:type='DataColumn' ReferenceName='Column-4' ReferenceIdx='4' Name='SubmissionTime'&gt;&#xA;&#x9;&#x9;&lt;Format xsi:type='TextColumnFormat' /&gt;&#xA;&#x9;&lt;/Column&gt;&#xA;&lt;/Table&gt;" ExtractMetadata="&lt;extract-table get_columns_name='1' get_empty_columns='1' columns_name_source='Longest' /&gt;" sap:VirtualizedContainerService.HintSize="333.6,167.2" sap2010:WorkflowViewState.IdRef="NExtractData_2" InteractionMode="HardwareEvents" LimitExtractionTo="Rows" MaximumResults="1">
+                        <uix:NExtractData.Target>
+                          <uix:TargetAnchorable DesignTimeRectangle="34, 523, 1867, 31" FriendlyName="'TABLE'" FullSelectorArgument="[String.Format(&quot;&lt;webctrl tag='TABLE' innertext='{0}' /&gt;&quot;, str_InnerText)]" InformativeScreenshot="fb4b4ff1e44ad1a889ffe76dfbc690b4.png" ScopeSelectorArgument="&lt;html app='chrome.exe' htmlwindowname='18c3qf2mrd' title='Monitor Processes - Scheduled Processes - Oracle Applications' /&gt;" SearchSteps="Selector" />
+                        </uix:NExtractData.Target>
+                      </uix:NExtractData>
+                    </TryCatch.Try>
+                    <TryCatch.Catches>
+                      <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="403.2,22.4" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ActivityAction x:TypeArguments="s:Exception">
+                          <ActivityAction.Argument>
+                            <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                          </ActivityAction.Argument>
+                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="333.6,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Warn" Message="[&quot;Table not found&quot;]" />
+                        </ActivityAction>
+                      </Catch>
+                    </TryCatch.Catches>
+                  </TryCatch>
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="531.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_17" Level="Info" Message="[&quot;Func_Oracle_CheckScheduledReportStatus: If dt_ProcessID has values&quot;]" />
+                  <If Condition="[dt_ProcessID IsNot Nothing]" DisplayName="If dt_ProcessID has values" sap:VirtualizedContainerService.HintSize="531.2,382.4" sap2010:WorkflowViewState.IdRef="If_2">
+                    <If.Then>
+                      <Sequence DisplayName="Get Status" sap:VirtualizedContainerService.HintSize="496,193.6" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Assign DisplayName="Set str_Status from dt_ProcessID" sap:VirtualizedContainerService.HintSize="433.6,81.6" sap2010:WorkflowViewState.IdRef="Assign_2">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[str_Status]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[dt_ProcessID.Rows(0).Item("Status").ToString]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                      </Sequence>
+                    </If.Then>
+                  </If>
+                  <Assign DisplayName="Increment iteration" sap:VirtualizedContainerService.HintSize="531.2,81.6" sap2010:WorkflowViewState.IdRef="Assign_4">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Int32">[int_Iter]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Int32">[int_Iter+1]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </ui:InterruptibleDoWhile.Body>
+            </ui:InterruptibleDoWhile>
+            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="952,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_18" Level="Info" Message="[&quot;Func_Oracle_CheckScheduledReportStatus: Going to Check Status&quot;]" />
+            <If sap2010:Annotation.AnnotationText="If Status = Succeeded, proceed to select the report. Else throw Exception" Condition="[UCase(str_Status.Trim) = &quot;SUCCEEDED&quot;]" DisplayName="Check Status" sap:VirtualizedContainerService.HintSize="952,607.2" sap2010:WorkflowViewState.IdRef="If_4">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <If.Then>
+                <Sequence DisplayName="Select Report" sap:VirtualizedContainerService.HintSize="449.6,415.2" sap2010:WorkflowViewState.IdRef="Sequence_20">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="387.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_19" Level="Info" Message="[&quot;Func_Oracle_CheckScheduledReportStatus: Going to Click on the Process ID row&quot;]" />
+                  <uix:NClick ClickType="Single" DisplayName="Click on the Process ID row" sap:VirtualizedContainerService.HintSize="387.2,167.2" sap2010:WorkflowViewState.IdRef="NClick_2" KeyModifiers="None" MouseButton="Left">
+                    <uix:NClick.Target>
+                      <uix:TargetAnchorable BrowserURL="https://ehpc-test.fa.em2.oraclecloud.com/fscmUI/faces/FuseWelcome?_afrLoop=8804127430698929&amp;_afrWindowMode=0&amp;_afrWindowId=kc81r0q7q&amp;_adf.ctrl-state=7vvwta5r2_1&amp;_afrFS=16&amp;_afrMT=screen&amp;_afrMFW=1920&amp;_afrMFH=969&amp;_afrMFDW=1920&amp;_afrMFDH=1080&amp;_afrMFC=8&amp;_afrMFCI=0&amp;_afrMFM=0&amp;_afrMFR=96&amp;_afrMFG=0&amp;_afrMFS=0&amp;_afrMFO=0" DesignTimeRectangle="1325, 531, 47, 14" ElementType="Text" FriendlyName="'3236426'" FullSelectorArgument="[String.Format(&quot;&lt;webctrl aaname='{0}' tag='SPAN' rowName='{1}' /&gt;&quot;, in_ProcessID, in_ReportName)]" FuzzySelectorArgument="&lt;webctrl aaname='3236426' tag='SPAN' rowName='Trial Balance Report' type='' check:text='3236426' /&gt;" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAADMAAAASCAYAAAD2Uea5AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGPSURBVEhL7ZQhTwNBEIX5T/cjCMGDKAGBwtSRCkwdCRLVP4DuP4AfAAkJDtHUISsru+S75G0e093eyaM58cLtvJm382a2nHxvdulYMJoZKo7XzOJlmZqmaTF/es7xr59tmt4/ZI5vYnCvn6t0enbexi+vbtLHepPr+CYGRw654gRiF5PrzC3f3vM9gLNyu/SyGYjZ/LFtUs1jDo6/+naOb2okSkxGowZN+RBcS43RLGcNhBoNqI9e9ZlR5NuJXBQCNHR7N20v9+F4jgMdcnwzDm2CxvvoFc3EKURgsmTUTdIAl3MuPQsZJ69mhpi4Lj2wZ4YikuP7dz5ymqC/cenoHLfJMOC8YemBONAuPVB9ZhTFponVfsjAnwXwy7xpOG22ZEZGfPuH9JRTNROTmURtW4JPkzr9fuBcjyaZssP/CXCPNiIc0lNONhOd+xrhSkY4c4EE/QIZoxYOA64vlGqiEdBH789mENGkvPnSJCVEE0xVcV0GNGXita26magVNbv0qs/sP2I0M1SMZoaJXfoF0wNrovSdM8AAAAAASUVORK5CYII=" InformativeScreenshot="fee5bd8a208d6344d9ff002d45648513.png" ScopeSelectorArgument="&lt;html app='chrome.exe' htmlwindowname='18c3qf2mrd' title='Monitor Processes - Scheduled Processes - Oracle Applications' /&gt;" SearchSteps="Selector, FuzzySelector, Image">
+                        <uix:TargetAnchorable.Anchors>
+                          <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                            <uix:Target DesignTimeRectangle="1325, 499, 67, 15" ElementType="Text" FriendlyName="'Process ID'" FullSelectorArgument="&lt;webctrl aaname='Process ID' tag='SPAN' /&gt;" FuzzySelectorArgument="&lt;webctrl aaname='Process ID' tag='SPAN' type='' check:text='Process ID' /&gt;" ImageBase64="iVBORw0KGgoAAAANSUhEUgAAAEcAAAATCAYAAADCrxD+AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAFDSURBVFhH7ZTRDcMgDESzIWMxCqNklIxBSWJHh21cUPsTyU/iI75i7Kthq8GQMMchzHEIcxzAnL3mbaubWrkpb+aoJUEfR6nJ6jPrLrU5qbR0BCfC2OsYmINmDPr0zWns+UycanmtOxPmNI6SrgnC8Jo5T+JMV3AwqnJEPV1o3Va5z5pqS+uYM4fjCaZg7Vo9BdFBJ+owkUfqe76auYoQ2v3v8ZRSU5wH97maZM0cjH9/kC2zIEHf0A3GrHFllEb5OwPO89S19jTJP81BMyRGAutNwqa9N4t/pxbnp4nA9RztaR1r5sxfK4mRGKeEwZiaDsDTJLfJ0CTgae2UKXOsWn42R8e+vDn0PX5zuEBZDzV5fXuaZMYcu/ffzTnhOK8VXWj9o0o1PQsnw9OQgTlyyZobYE4gCXMcwhyHMMchzBlS6wcHVJKJy8AX5gAAAABJRU5ErkJggg==" SearchSteps="Selector, FuzzySelector, Image" />
+                          </scg:List>
+                        </uix:TargetAnchorable.Anchors>
+                      </uix:TargetAnchorable>
+                    </uix:NClick.Target>
+                  </uix:NClick>
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Log message and throw Exception" sap:VirtualizedContainerService.HintSize="449.6,272.8" sap2010:WorkflowViewState.IdRef="Sequence_21">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="387.2,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_12" Level="Error" Message="[&quot;Unable to detect &quot;+in_ReportName+&quot; with process ID &quot;+in_ProcessID+&quot; or maximum waiting time is reached&quot;]" />
+                  <Throw DisplayName="Throw Exception: Scheduled report succeeded not found" Exception="[New Exception(in_ReportName+&quot; with process ID &quot;+in_ProcessID+&quot; not found or max. wait time is reached (&quot;+in_MaxWaitTime.ToString+&quot; s)&quot;)]" sap:VirtualizedContainerService.HintSize="387.2,24.8" sap2010:WorkflowViewState.IdRef="Throw_3" />
+                </Sequence>
+              </If.Else>
+            </If>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-8, -8, 1936, 1056" BrowserType="Chrome" IconBase64="iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAC3SURBVDhPY3gro/KfEjycDPjg7vv/17ET/wmBnzt2/X9vYY9qAEjzv48fwQr+Pn4CNggbhqkB0e+0jBAGgCRB4MeqtXCTsWGQJpALkNWCDQABkKnIinFhkPOR1cMNALkCWSE+DAMgNtwAEEAOHFz4U2g0WO2fK9fAfLAB32fPhwuCFCBrQMafkzPhAfm1oQUsBjYAFDggzcQC5MAGGwDDXwrLUKINHYNiAKQGWQ+KAeTggTZA5T8AeeKZe/mBYcQAAAAASUVORK5CYII=" InformativeScreenshot="97f6ba31a3bd363d89e6b01d8ee38b44.png" Selector="&lt;html app='chrome.exe' title='*Oracle*Applications*' /&gt;" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1048,92.8" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;--- Ending Workflow: Oracle-CheckScheduledReportStatus ---&quot;]" />
+  </Sequence>
+</Activity>
